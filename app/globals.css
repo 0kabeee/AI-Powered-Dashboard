@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Onest Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #20222b;
+  --color-muted: #5b6070;
+  --color-line: #e2e4ea;
+  --color-wash: #f4f5f8;
+  --color-brand: #ff441f;
+  --color-brand-deep: #c42a0b;
+  --color-brand-soft: #fff0ec;
+  --color-up: #2563a8;
+  --color-down: #c2255c;
+  --color-ok: #12855b;
+}
+
+html { scroll-behavior: smooth; }
+body { background: #fff; color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+button, select, input[type="date"], summary { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+@layer components {
+.control {
+  height: 2.25rem; border: 1px solid #c9cdd7; border-radius: 6px; background: #fff; padding: 0 .625rem;
+  font-size: .875rem; color: var(--color-ink);
+}
+.control:hover { border-color: #8d93a3; }
+}
+.recharts-surface:focus { outline: none; }
+.typing span { animation: blink 1.2s infinite; }
+.typing span:nth-child(2) { animation-delay: .2s; }
+.typing span:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 0%, 60%, 100% { opacity: .25 } 30% { opacity: 1 } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
